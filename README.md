@@ -191,7 +191,7 @@ cmake --build build -j$(nproc)
 ### Запуск
 
 ```bash
-./build/cinema_service --config configs/static_config.yaml --config configs/config_vars.yaml
+./build/cinema_service --config configs/static_config.yaml --config_vars configs/config_vars.yaml
 ```
 
 По умолчанию сервис слушает `0.0.0.0:8080`.
@@ -204,7 +204,7 @@ cmake --build build -j$(nproc)
 
 ```bash
 cd build
-ctest --output-on-failure
+make cinema_booking_service-unittests
 ```
 
 Покрывают: модели (`Customer`, `BankAccount`), хелперы (`_getFromOptional`, `_getArgWithCheck`, `_executeWithCheck`), сериализацию `std::pair`, `reset` репозиториев.
@@ -214,7 +214,7 @@ ctest --output-on-failure
 Требуют запущенного сервиса (или поднятого через `pytest_userver`).
 
 ```bash
-pytest tests/integration/ -v
+./build/runtests-cinema_booking_service
 ```
 
 Покрывают: CRUD клиентов, баланс, бронирование, граничные случаи (414 на гигантские аргументы, 400 на невалидные числа), конкурентность (50 клиентов бронируют одно место — ровно одна бронь; 500 параллельных пополнений — корректный итог).
@@ -225,7 +225,7 @@ pytest tests/integration/ -v
 
 - **Singleton-репозитории** (`SeatsRepository::get()`, `CustomersRepository::get()`, `BankAccountsRepository::get()`) хранят состояние in-memory.
 - Каждый репозиторий защищён своим `userver::engine::Mutex`.
-- `reserveSeat` дополнительно использует глобальный `reserveSeatMutex`, чтобы сериализовать «проверка → списание → бронь».
+- `reserveSeat` дополнительно использует глобальный `reserveSeatMutex`.
 - `resetService` использует `resetServiceMutex`.
 
 ---
