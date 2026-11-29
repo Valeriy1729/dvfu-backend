@@ -205,7 +205,7 @@ cmake --build build -j$(nproc)
 
 ```bash
 cd build
-make cinema_booking_service-unittests
+make cinema_booking_service-unittest
 ```
 
 Покрывают: модели (`Customer`, `BankAccount`), хелперы (`_getFromOptional`, `_getArgWithCheck`, `_executeWithCheck`), сериализацию `std::pair`, `reset` репозиториев.
