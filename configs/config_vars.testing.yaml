@@ -1,0 +1,9 @@
+worker-threads: 4
+worker-fs-threads: 2
+logger-level: debug 
+
+is-testing: true
+
+server-port: 8080
+
+pg-connection: 'postgresql://user:password@172.17.0.1:5432/cinema_service_db'

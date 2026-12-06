@@ -1,0 +1,45 @@
+#ifndef DATABASE_COMPONENT_H
+#define DATABASE_COMPONENT_H
+
+#include <userver/components/component_base.hpp>
+#include <userver/components/component_context.hpp>
+#include <userver/storages/postgres/component.hpp>
+
+#include "repositories/customersRepository.hpp"
+#include "repositories/bankAccountsRepository.hpp"
+#include "repositories/seatsRepository.hpp"
+
+namespace service {
+
+
+class DatabaseComponent final : public userver::components::ComponentBase {
+private:
+	postgres::ClusterPtr pgCluster_;
+
+	CustomersRepository customersRepository_;
+	BankAccountsRepository bankAccountsRepository_;
+	SeatsRepository seatsRepository_;
+
+public:
+	DatabaseComponent(
+		const userver::components::ComponentConfig& config,
+		const userver::components::ComponentContext& context)
+	: ComponentBase(config, context),
+		pgCluster_(
+			context.FindComponent<userver::components::Postgres>("postgres-database")
+		.GetCluster()),
+		customersRepository_(pgCluster_),
+       		bankAccountsRepository_(pgCluster_),
+       		seatsRepository_(pgCluster_) { }
+
+	static constexpr std::string_view kName = "database-component";
+
+	void resetTransaction();
+};
+
+
+}  // service
+
+#endif  // DATABASE_COMPONENT_H
+
+

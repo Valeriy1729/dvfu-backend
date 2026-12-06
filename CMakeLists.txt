@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 3.14)
+project(cinema_booking_service CXX)
+
+
+find_package(
+    userver
+    COMPONENTS core postgresql
+    REQUIRED
+)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+
+userver_add_sql_library(
+    ${PROJECT_NAME}_sql
+    NAMESPACE service
+    SOURCE_DIR queries
+    OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}
+    SQL_FILES *.sql
+)
+
+
+add_library(${PROJECT_NAME}_objs OBJECT
+	src/httpHandlers/serviceResetComponent.cpp
+
+	src/databaseComponent.cpp
+
+	src/repositories/customersRepository.cpp
+	src/repositories/bankAccountsRepository.cpp
+	src/repositories/seatsRepository.cpp
+)
+
+target_link_libraries(${PROJECT_NAME}_objs
+	userver::core
+	userver::postgresql
+	${PROJECT_NAME}_sql
+)
+target_include_directories(${PROJECT_NAME}_objs PUBLIC src headers)
+
+
+# service
+add_executable(${PROJECT_NAME} src/main.cpp)
+target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_objs)
+
+
+# unittests
+add_executable(${PROJECT_NAME}-unittest
+	unittests/test.cpp
+)
+target_link_libraries(${PROJECT_NAME}-unittest ${PROJECT_NAME}_objs userver::utest)
+add_google_tests(${PROJECT_NAME}-unittest)
+
+
+# benchmarks
+add_executable(${PROJECT_NAME}_benchmark
+	benchmarks/bench.cpp
+)
+target_link_libraries(${PROJECT_NAME}_benchmark ${PROJECT_NAME}_objs userver::ubench)
+add_google_benchmark_tests(${PROJECT_NAME}_benchmark)
+
+
+userver_testsuite_add_simple(SQL_LIBRARY ${PROJECT_NAME}_sql)
+

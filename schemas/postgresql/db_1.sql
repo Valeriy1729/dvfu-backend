@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS bank_accounts (
+	id SERIAL PRIMARY KEY,
+	money_amount INTEGER DEFAULT 0 
+);
+
+CREATE TABLE IF NOT EXISTS customers (
+	id SERIAL PRIMARY KEY,
+	name TEXT UNIQUE NOT NULL,
+	bank_account_id INTEGER UNIQUE NOT NULL REFERENCES bank_accounts(id) ON DELETE CASCADE,
+	has_discount BOOLEAN NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS seats (
+	seat_row INTEGER NOT NULL,
+	seat_column INTEGER NOT NULL,
+	seat_cost INTEGER NOT NULL,
+	is_reserved BOOLEAN DEFAULT FALSE,
+
+	CONSTRAINT pk_seats PRIMARY KEY (seat_row, seat_column)	
+);
+
+CREATE TABLE IF NOT EXISTS reservations (
+	customer_id INTEGER NOT NULL REFERENCES customers(id),
+	seat_row INTEGER,
+	seat_column INTEGER,
+
+	CONSTRAINT fk_seat_cusotomer
+		FOREIGN KEY (seat_row, seat_column)
+		REFERENCES seats(seat_row, seat_column)
+		ON DELETE CASCADE
+);
+
