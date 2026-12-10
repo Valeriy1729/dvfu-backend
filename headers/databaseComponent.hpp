@@ -9,6 +9,10 @@
 #include "repositories/bankAccountsRepository.hpp"
 #include "repositories/seatsRepository.hpp"
 
+#include "helpers/_throwConflictError.hpp"
+#include "helpers/_throwArgumentError.hpp"
+
+
 namespace service {
 
 
@@ -34,7 +38,11 @@ public:
 
 	static constexpr std::string_view kName = "database-component";
 
-	void resetTransaction();
+	void resetAll(const std::string& errorPrefix);
+	void createCustomer(const std::string& name, const std::string& errorPrefix);
+	void deleteCustomer(const std::string& name, const std::string& errorPrefix);
+	void updateCustomer(const std::string& oldName,
+		const std::string& newName, const std::string& errorPrefix);
 };
 
 

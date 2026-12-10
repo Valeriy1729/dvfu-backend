@@ -6,6 +6,10 @@
 #include <userver/clients/dns/component.hpp>
 
 #include "httpHandlers/serviceResetComponent.hpp"
+#include "httpHandlers/customerCreationComponent.hpp"
+#include "httpHandlers/customerDeletionComponent.hpp"
+#include "httpHandlers/customerUpdationComponent.hpp"
+
 #include "databaseComponent.hpp"
 
 
@@ -15,7 +19,12 @@ int main(int argc, char* argv[])
 		.Append<userver::components::TestsuiteSupport>()
 		.Append<userver::clients::dns::Component>()
             	.Append<userver::components::Postgres>("postgres-database")
+
 		.Append<service::httpHandlers::ServiceResetComponent>()
+		.Append<service::httpHandlers::CustomerCreationComponent>()
+		.Append<service::httpHandlers::CustomerDeletionComponent>()
+		.Append<service::httpHandlers::CustomerUpdationComponent>()
+
             	.Append<service::DatabaseComponent>("database-component")
 	;
 	return userver::utils::DaemonMain(argc, argv, components_list);	

@@ -9,7 +9,14 @@ std::string ServiceResetComponent::HandleRequestThrow(
 {
 	request.GetHttpResponse().SetContentType(
 		userver::http::content_type::kTextPlain );
-	dbComponent.resetTransaction();
+
+	const std::string errorPrefix = "Error when reseting";
+
+	try {
+		dbComponent.resetAll(errorPrefix);
+	} catch(const postgres::Error&) {
+		helpers::_throwBadRequestError("Could not process request", errorPrefix);
+	}
 
 	return "Reset successfully\n";
 }

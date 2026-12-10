@@ -11,6 +11,8 @@ public:
 	BankAccountsRepository(postgres::ClusterPtr pgCluster)
 		: IRepository(pgCluster) { }
 	void reset(postgres::Transaction&) override;
+
+	int64_t create(postgres::Transaction&, int64_t);
 };
 
 
