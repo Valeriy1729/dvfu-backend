@@ -1,6 +1,7 @@
 #ifndef CUSTOMERS_REPOSITORY_H
 #define CUSTOMERS_REPOSITORY_H
 
+#include <optional>
 #include <userver/utils/rand.hpp>
 #include "repositories/IRepository.hpp"
 #include "models/customer.hpp"
@@ -18,7 +19,7 @@ public:
 	int getCountWithName(postgres::Transaction&, const std::string& customerName);
 	int deleteByName(postgres::Transaction&, const std::string& customerName);
 	int update(postgres::Transaction&, const std::string& oldName, const std::string& newName);
-	models::Customer getByName(const std::string& name);
+	std::optional<models::Customer> getByName(const std::string& name);
 };
 
 

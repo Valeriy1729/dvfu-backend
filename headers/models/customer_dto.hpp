@@ -5,6 +5,8 @@
 #include <userver/formats/json/value_builder.hpp>
 #include <userver/formats/json/serialize.hpp>
 
+#include "aliases.hpp"
+
 namespace service::models {
 
 
@@ -15,11 +17,11 @@ struct CustomerDTO {
 
 
 // for json serialization
-inline userver::formats::json::Value Serialize(
+inline json::Value Serialize(
 	const CustomerDTO& customerDTO,
-	userver::formats::serialize::To<userver::formats::json::Value>)
+	userver::formats::serialize::To<json::Value>)
 {
-	userver::formats::json::ValueBuilder builder;
+	json::ValueBuilder builder;
 	builder["name"] = customerDTO.name;
 	builder["has_discount"] = customerDTO.hasDiscount;
 	return builder.ExtractValue();

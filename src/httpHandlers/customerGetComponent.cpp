@@ -5,23 +5,20 @@ namespace service::httpHandlers {
 
 std::string CustomerGetComponent::HandleRequestThrow(
 	const userver::server::http::HttpRequest& request,
-	userver::server::request::RequestContext& context) const
+	userver::server::request::RequestContext&) const
 {
 	const std::string errorPrefix = "Error when getting customer";
-
-	request.GetHttpResponse().SetContentType(
-		userver::http::content_type::kTextPlain );
 
 	std::string responseBody;
 	std::string customerName = request.GetArg("name");
 	if(customerName.empty())
 		helpers::_throwArgumentError("name", errorPrefix);
 
-	try {
-		responseBody = dbComponent.getCustomer(customerName, errorPrefix);
-	} catch(const postgres::Error& ex) {
-		helpers::_throwBadRequestError("Could not process request", errorPrefix);
-	}
+	responseBody = helpers::_processOperationInDatabase<std::string>(
+		request, errorPrefix, [&] -> std::string {
+			return dbComponent.getCustomer(customerName, errorPrefix);			
+		}
+	);
 
 	return responseBody;
 }

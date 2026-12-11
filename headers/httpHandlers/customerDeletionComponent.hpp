@@ -1,27 +1,20 @@
 #ifndef CUSTOMER_DELETION_COMPONENT_H
 #define CUSTOMER_DELETION_COMPONENT_H
 
-#include <userver/server/handlers/http_handler_base.hpp>
-#include <userver/server/http/http_request.hpp>
-#include <userver/components/component_context.hpp>
-
-#include "aliases.hpp"
-#include "databaseComponent.hpp"
+#include "httpHandlers/IStorageComponent.hpp"
+#include "helpers/_throwConflictError.hpp"
 #include "helpers/_throwArgumentError.hpp"
+#include "helpers/_processOperationInDatabase.hpp"
 
 namespace service::httpHandlers {
 
 
-class CustomerDeletionComponent final : public userver::server::handlers::HttpHandlerBase {
-private:
-	DatabaseComponent& dbComponent;
+class CustomerDeletionComponent final : public IStorageComponent {
 public:
 	CustomerDeletionComponent(
 		const userver::components::ComponentConfig& config,
 		const userver::components::ComponentContext& context) 
-	: HttpHandlerBase(config, context), dbComponent(
-		context.FindComponent<DatabaseComponent>("database-component"))
-	{ }
+	: IStorageComponent(config, context) { }
 
 	static constexpr std::string_view kName = "customer-deletion-handler";
 	std::string HandleRequestThrow(

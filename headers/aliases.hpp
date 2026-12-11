@@ -2,14 +2,13 @@
 #define HTTP_HANDLERS_ALIASES_H
 
 #include <userver/storages/postgres/cluster.hpp>
+#include <userver/formats/json/value.hpp>
 
 namespace service {
 
 
-namespace httpHandlers {
-}  // httpHandlers
-
 namespace postgres = userver::storages::postgres;
+namespace json = userver::formats::json;
 
 
 }  // service

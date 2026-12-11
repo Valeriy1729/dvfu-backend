@@ -49,6 +49,8 @@ public:
 	void deleteCustomer(const std::string& name, const std::string& errorPrefix);
 	void updateCustomer(const std::string& oldName,
 		const std::string& newName, const std::string& errorPrefix);
+
+	std::string getBalance(const std::string& name, const std::string& errorPrefix);
 	std::string getCustomer(const std::string& name, const std::string& errorPrefix);
 };
 

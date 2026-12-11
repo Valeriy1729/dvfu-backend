@@ -5,12 +5,9 @@ namespace service::httpHandlers {
 
 std::string CustomerUpdationComponent::HandleRequestThrow(
 	const userver::server::http::HttpRequest& request,
-	userver::server::request::RequestContext& context) const
+	userver::server::request::RequestContext&) const
 {
 	const std::string errorPrefix = "Error when updating customer";
-
-	request.GetHttpResponse().SetContentType(
-		userver::http::content_type::kTextPlain );
 
 	std::string customerName = request.GetArg("name");
 	if(customerName.empty())
@@ -20,11 +17,9 @@ std::string CustomerUpdationComponent::HandleRequestThrow(
 	if(customerName.empty())
 		helpers::_throwArgumentError("new_name", errorPrefix);
 
-	try {
-		dbComponent.updateCustomer(customerName, newCustomerName, errorPrefix);
-	} catch(const postgres::Error&) {
-		helpers::_throwBadRequestError("Could not process request", errorPrefix);
-	}
+	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+		dbComponent.updateCustomer(customerName, newCustomerName, errorPrefix);			
+	});
 
 	return "Customer updated successfully\n";
 }

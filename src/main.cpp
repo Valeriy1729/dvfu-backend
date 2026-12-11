@@ -10,6 +10,7 @@
 #include "httpHandlers/customerDeletionComponent.hpp"
 #include "httpHandlers/customerUpdationComponent.hpp"
 #include "httpHandlers/customerGetComponent.hpp"
+#include "httpHandlers/balanceGetComponent.hpp"
 
 #include "databaseComponent.hpp"
 
@@ -26,6 +27,7 @@ int main(int argc, char* argv[])
 		.Append<service::httpHandlers::CustomerDeletionComponent>()
 		.Append<service::httpHandlers::CustomerUpdationComponent>()
 		.Append<service::httpHandlers::CustomerGetComponent>()
+		.Append<service::httpHandlers::BalanceGetComponent>()
 
             	.Append<service::DatabaseComponent>("database-component")
 	;

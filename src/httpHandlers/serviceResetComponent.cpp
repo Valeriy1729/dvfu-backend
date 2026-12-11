@@ -5,18 +5,13 @@ namespace service::httpHandlers {
 
 std::string ServiceResetComponent::HandleRequestThrow(
 	const userver::server::http::HttpRequest& request,
-	userver::server::request::RequestContext& context) const
+	userver::server::request::RequestContext&) const
 {
-	request.GetHttpResponse().SetContentType(
-		userver::http::content_type::kTextPlain );
-
 	const std::string errorPrefix = "Error when reseting";
 
-	try {
-		dbComponent.resetAll(errorPrefix);
-	} catch(const postgres::Error&) {
-		helpers::_throwBadRequestError("Could not process request", errorPrefix);
-	}
+	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+		dbComponent.resetAll(errorPrefix);			
+	});
 
 	return "Reset successfully\n";
 }

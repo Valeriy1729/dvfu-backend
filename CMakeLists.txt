@@ -20,6 +20,7 @@ userver_add_sql_library(
     OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}
     SQL_FILES
 
+    	read/get_money_amount_by_customer_name.sql
     	read/get_customers_count_by_name.sql
 	read/get_customer_by_name.sql
 
@@ -34,13 +35,19 @@ userver_add_sql_library(
 
 
 add_library(${PROJECT_NAME}_objs OBJECT
+	src/httpHandlers/balanceGetComponent.cpp
 	src/httpHandlers/customerUpdationComponent.cpp
 	src/httpHandlers/customerDeletionComponent.cpp
 	src/httpHandlers/customerGetComponent.cpp
 	src/httpHandlers/customerCreationComponent.cpp
 	src/httpHandlers/serviceResetComponent.cpp
 
-	src/databaseComponent.cpp
+	src/databaseComponent/getBalance.cpp
+	src/databaseComponent/updateCustomer.cpp
+	src/databaseComponent/deleteCustomer.cpp
+	src/databaseComponent/getCustomer.cpp
+	src/databaseComponent/createCustomer.cpp
+	src/databaseComponent/resetAll.cpp
 
 	src/repositories/customersRepository.cpp
 	src/repositories/bankAccountsRepository.cpp

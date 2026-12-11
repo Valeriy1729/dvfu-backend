@@ -5,22 +5,17 @@ namespace service::httpHandlers {
 
 std::string CustomerDeletionComponent::HandleRequestThrow(
 	const userver::server::http::HttpRequest& request,
-	userver::server::request::RequestContext& context) const
+	userver::server::request::RequestContext&) const
 {
 	const std::string errorPrefix = "Error when deleting customer";
-
-	request.GetHttpResponse().SetContentType(
-		userver::http::content_type::kTextPlain );
 
 	std::string customerName = request.GetArg("name");
 	if(customerName.empty())
 		helpers::_throwArgumentError("name", errorPrefix);
 
-	try {
-		dbComponent.deleteCustomer(customerName, errorPrefix);
-	} catch(const postgres::Error&) {
-		helpers::_throwBadRequestError("Could not process request", errorPrefix);
-	}
+	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+		dbComponent.deleteCustomer(customerName, errorPrefix);			
+	});
 
 	return "Customer deleted successfully\n";
 }

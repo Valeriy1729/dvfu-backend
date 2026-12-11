@@ -13,6 +13,8 @@ public:
 	void reset(postgres::Transaction&) override;
 
 	int64_t create(postgres::Transaction&, int64_t);
+	int64_t getMoneyAmountByCustomerName(
+		postgres::Transaction&, const std::string& name);
 };
 
 
