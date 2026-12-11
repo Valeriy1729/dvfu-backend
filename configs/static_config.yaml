@@ -73,6 +73,12 @@ components_manager:
             task_processor: main-task-processor
             parse_args_from_body: true
 
+        balance-top-up-handler:
+            path: /cinema-service/balance
+            method: PATCH
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
 
         # database settings
 

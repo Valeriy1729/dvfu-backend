@@ -20,7 +20,7 @@ std::string DatabaseComponent::getBalance(
 			errorPrefix
 		);
 
-	int64_t moneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(
+	Money_t moneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(
 		transaction, name);
 
 	json::ValueBuilder builder;

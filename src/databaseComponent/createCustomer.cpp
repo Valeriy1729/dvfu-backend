@@ -20,7 +20,7 @@ void DatabaseComponent::createCustomer(const std::string& name, const std::strin
 		);
 	
 	bool hasDiscount = (userver::utils::RandRange(0, 2) == 1);
-	int64_t customerId = customersRepository_.create(transaction, name, hasDiscount);
+	Id_t customerId = customersRepository_.create(transaction, name, hasDiscount);
 	std::ignore = bankAccountsRepository_.create(transaction, customerId);
 
 	transaction.Commit();

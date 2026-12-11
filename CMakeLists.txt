@@ -31,23 +31,28 @@ userver_add_sql_library(
     	write/create_bank_account.sql	
 	write/delete_customer.sql
 	write/update_customer_name.sql
+	write/add_money_to_customer.sql
 )
 
 
 add_library(${PROJECT_NAME}_objs OBJECT
+	src/httpHandlers/balanceTopUpComponent.cpp
 	src/httpHandlers/balanceGetComponent.cpp
 	src/httpHandlers/customerUpdationComponent.cpp
 	src/httpHandlers/customerDeletionComponent.cpp
 	src/httpHandlers/customerGetComponent.cpp
 	src/httpHandlers/customerCreationComponent.cpp
 	src/httpHandlers/serviceResetComponent.cpp
+	src/httpHandlers/seatReservationComponent.cpp
 
+	src/databaseComponent/topUpBalance.cpp
 	src/databaseComponent/getBalance.cpp
 	src/databaseComponent/updateCustomer.cpp
 	src/databaseComponent/deleteCustomer.cpp
 	src/databaseComponent/getCustomer.cpp
 	src/databaseComponent/createCustomer.cpp
 	src/databaseComponent/resetAll.cpp
+	src/databaseComponent/reserveSeat.cpp
 
 	src/repositories/customersRepository.cpp
 	src/repositories/bankAccountsRepository.cpp

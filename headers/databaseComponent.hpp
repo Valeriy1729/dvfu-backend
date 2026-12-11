@@ -17,6 +17,7 @@
 #include "helpers/_throwArgumentError.hpp"
 
 #include "models/customer_dto.hpp"
+#include "aliases.hpp"
 
 
 namespace service {
@@ -50,6 +51,8 @@ public:
 	void updateCustomer(const std::string& oldName,
 		const std::string& newName, const std::string& errorPrefix);
 
+	std::string topUpBalance(const std::string& name,
+		Money_t moneyAmount, const std::string& errorPrefix);
 	std::string getBalance(const std::string& name, const std::string& errorPrefix);
 	std::string getCustomer(const std::string& name, const std::string& errorPrefix);
 };

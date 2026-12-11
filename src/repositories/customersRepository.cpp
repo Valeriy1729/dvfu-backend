@@ -8,11 +8,11 @@ void CustomersRepository::reset(postgres::Transaction& transaction)
 	std::ignore = transaction.Execute(sql::kResetCustomers);
 }
 
-int64_t CustomersRepository::create(postgres::Transaction& transaction,
+Id_t CustomersRepository::create(postgres::Transaction& transaction,
 	std::string_view name, bool hasDiscount)
 {
 	const auto result = transaction.Execute(sql::kCreateCustomer, name, hasDiscount);
-	return result.AsSingleRow<int64_t>();
+	return result.AsSingleRow<Id_t>();
 }
 
 int CustomersRepository::getCountWithName(

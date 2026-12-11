@@ -11,6 +11,7 @@
 #include "httpHandlers/customerUpdationComponent.hpp"
 #include "httpHandlers/customerGetComponent.hpp"
 #include "httpHandlers/balanceGetComponent.hpp"
+#include "httpHandlers/balanceTopUpComponent.hpp"
 
 #include "databaseComponent.hpp"
 
@@ -28,6 +29,7 @@ int main(int argc, char* argv[])
 		.Append<service::httpHandlers::CustomerUpdationComponent>()
 		.Append<service::httpHandlers::CustomerGetComponent>()
 		.Append<service::httpHandlers::BalanceGetComponent>()
+		.Append<service::httpHandlers::BalanceTopUpComponent>()
 
             	.Append<service::DatabaseComponent>("database-component")
 	;

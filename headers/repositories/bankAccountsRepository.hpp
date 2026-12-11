@@ -1,6 +1,7 @@
 #ifndef BANK_ACCOUNTS_REPOSITORY_H
 #define BANK_ACCOUNTS_REPOSITORY_H
 
+#include "aliases.hpp"
 #include "repositories/IRepository.hpp"
 
 namespace service {
@@ -12,9 +13,12 @@ public:
 		: IRepository(pgCluster) { }
 	void reset(postgres::Transaction&) override;
 
-	int64_t create(postgres::Transaction&, int64_t);
-	int64_t getMoneyAmountByCustomerName(
+	Id_t create(postgres::Transaction&, Id_t customerId);
+	Money_t getMoneyAmountByCustomerName(
 		postgres::Transaction&, const std::string& name);
+
+	Money_t addMoneyToCustomer(postgres::Transaction&,
+		const std::string& name, Money_t moneyAmount);
 };
 
 
