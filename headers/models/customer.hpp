@@ -1,0 +1,16 @@
+#ifndef MODEL_CUSTOMER_H
+#define MODEL_CUSTOMER_H
+
+namespace service::models {
+
+
+struct Customer {
+	int64_t id;
+	std::string name;
+	bool hasDiscount;	
+};
+
+
+}  // service::models
+
+#endif  // MODEL_CUSTOMER_H

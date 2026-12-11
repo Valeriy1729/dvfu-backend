@@ -33,13 +33,42 @@ components_manager:
             fs-task-processor: fs-task-processor
 
         testsuite-support:
+
         
         # http handlers 
+        
         service-reset-handler:
             path: /cinema-service/reset
             method: DELETE
             task_processor: main-task-processor
             parse_args_from_body: false
+
+        customer-creation-handler:
+            path: /cinema-service/customers
+            method: POST
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
+        customer-deletion-handler:
+            path: /cinema-service/customers
+            method: DELETE
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
+        customer-updation-handler:
+            path: /cinema-service/customers
+            method: PATCH
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
+        customer-get-handler:
+            path: /cinema-service/customers
+            method: GET
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
+
+        # database settings
 
         postgres-database:
             dbconnection: $pg-connection

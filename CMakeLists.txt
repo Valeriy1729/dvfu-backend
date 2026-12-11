@@ -18,11 +18,26 @@ userver_add_sql_library(
     NAMESPACE service
     SOURCE_DIR queries
     OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}
-    SQL_FILES *.sql
+    SQL_FILES
+
+    	read/get_customers_count_by_name.sql
+	read/get_customer_by_name.sql
+
+    	write/reset_bank_accounts.sql	
+    	write/reset_customers.sql	
+    	write/reset_seats.sql	
+    	write/create_customer.sql	
+    	write/create_bank_account.sql	
+	write/delete_customer.sql
+	write/update_customer_name.sql
 )
 
 
 add_library(${PROJECT_NAME}_objs OBJECT
+	src/httpHandlers/customerUpdationComponent.cpp
+	src/httpHandlers/customerDeletionComponent.cpp
+	src/httpHandlers/customerGetComponent.cpp
+	src/httpHandlers/customerCreationComponent.cpp
 	src/httpHandlers/serviceResetComponent.cpp
 
 	src/databaseComponent.cpp

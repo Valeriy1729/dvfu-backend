@@ -5,12 +5,18 @@
 #include <userver/components/component_context.hpp>
 #include <userver/storages/postgres/component.hpp>
 
+#include <userver/formats/json/value.hpp>
+#include <userver/formats/json/value_builder.hpp>
+#include <userver/formats/json/serialize.hpp>
+
 #include "repositories/customersRepository.hpp"
 #include "repositories/bankAccountsRepository.hpp"
 #include "repositories/seatsRepository.hpp"
 
 #include "helpers/_throwConflictError.hpp"
 #include "helpers/_throwArgumentError.hpp"
+
+#include "models/customer_dto.hpp"
 
 
 namespace service {
@@ -43,6 +49,7 @@ public:
 	void deleteCustomer(const std::string& name, const std::string& errorPrefix);
 	void updateCustomer(const std::string& oldName,
 		const std::string& newName, const std::string& errorPrefix);
+	std::string getCustomer(const std::string& name, const std::string& errorPrefix);
 };
 
 

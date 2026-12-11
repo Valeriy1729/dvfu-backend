@@ -36,5 +36,11 @@ int CustomersRepository::update(postgres::Transaction& transaction,
 	return result.RowsAffected();
 }
 
+models::Customer CustomersRepository::getByName(const std::string& name)
+{
+	const auto result = pgCluster_->Execute(
+		postgres::ClusterHostType::kSlave, sql::kGetCustomerByName, name);
+	return result.AsSingleRow<models::Customer>(postgres::kRowTag);
+}
 
 }  // service

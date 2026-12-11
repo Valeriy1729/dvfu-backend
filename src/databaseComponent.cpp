@@ -91,5 +91,13 @@ void DatabaseComponent::updateCustomer(const std::string& oldName,
 	transaction.Commit();
 }
 
+std::string DatabaseComponent::getCustomer(const std::string& name, const std::string& errorPrefix)
+{
+	models::Customer customer = customersRepository_.getByName(name);
+	models::CustomerDTO customerDTO {customer.name, customer.hasDiscount};
+	auto json_value = userver::formats::json::ValueBuilder{customerDTO}.ExtractValue();
+	return userver::formats::json::ToString(json_value);
+}
+
 	
 }  // service
