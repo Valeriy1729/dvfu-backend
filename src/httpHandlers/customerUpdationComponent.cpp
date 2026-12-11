@@ -14,7 +14,7 @@ std::string CustomerUpdationComponent::HandleRequestThrow(
 		helpers::_throwArgumentError("name", errorPrefix);
 
 	std::string newCustomerName = request.GetArg("new_name");
-	if(customerName.empty())
+	if(newCustomerName.empty())
 		helpers::_throwArgumentError("new_name", errorPrefix);
 
 	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {

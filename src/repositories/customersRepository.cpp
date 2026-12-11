@@ -44,4 +44,12 @@ std::optional<models::Customer> CustomersRepository::getByName(const std::string
 	return result.AsSingleRow<models::Customer>(postgres::kRowTag); 
 }
 
+std::optional<models::Customer> CustomersRepository::getByName(
+	postgres::Transaction& transaction, const std::string& name)
+{
+	const auto result = transaction.Execute(sql::kGetCustomerByName, name);
+	if(result.IsEmpty()) return std::nullopt;
+	return result.AsSingleRow<models::Customer>(postgres::kRowTag); 
+}
+
 }  // service

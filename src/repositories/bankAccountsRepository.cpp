@@ -2,6 +2,7 @@
 
 namespace service {
 
+
 void BankAccountsRepository::reset(postgres::Transaction& transaction)
 {
 	std::ignore = transaction.Execute(sql::kResetBankAccounts);
@@ -24,6 +25,13 @@ Money_t BankAccountsRepository::addMoneyToCustomer(
 	postgres::Transaction& transaction, const std::string& name, Money_t moneyAmount)
 {
 	const auto result = transaction.Execute(sql::kAddMoneyToCustomer, name, moneyAmount);		
+	return result.AsSingleRow<Money_t>();
+}
+
+Money_t BankAccountsRepository::withdrawMoneyToCustomer(
+	postgres::Transaction& transaction, const std::string& name, Money_t moneyAmount)
+{
+	const auto result = transaction.Execute(sql::kWithdrawMoneyToCustomer, name, moneyAmount);		
 	return result.AsSingleRow<Money_t>();
 }
 

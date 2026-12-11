@@ -79,6 +79,19 @@ components_manager:
             task_processor: main-task-processor
             parse_args_from_body: true
 
+        seat-reservation-handler:
+            path: /cinema-service/reserve
+            method: POST
+            task_processor: main-task-processor
+            parse_args_from_body: true
+            discount: 500
+
+        avaliable-seats-get-handler:
+            path: /cinema-service/seats
+            method: GET
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
 
         # database settings
 

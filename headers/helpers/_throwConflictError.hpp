@@ -12,9 +12,9 @@ inline void _throwConflictError(
 {
 	throw userver::server::handlers::ConflictError(
 		userver::server::handlers::ExternalBody(
-			fmt::format("{}: {}", errorPrefix, message)
+			fmt::format("{}: {}\n", errorPrefix, message)
 		), userver::server::handlers::InternalMessage(
-			fmt::format("{}: {}", errorPrefix, message)
+			fmt::format("{}: {}\n", errorPrefix, message)
 		)
 	);	
 }

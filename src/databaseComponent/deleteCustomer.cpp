@@ -7,7 +7,7 @@ void DatabaseComponent::deleteCustomer(
 	const std::string& name, const std::string& errorPrefix)
 {
 	postgres::Transaction transaction = pgCluster_->Begin(
-		"customer_creation_transaction",
+		"customer_deletion_transaction",
 		postgres::ClusterHostType::kMaster,
 		postgres::Transaction::RW
 	);

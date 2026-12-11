@@ -21,6 +21,7 @@ public:
 	int deleteByName(postgres::Transaction&, const std::string& customerName);
 	int update(postgres::Transaction&, const std::string& oldName, const std::string& newName);
 	std::optional<models::Customer> getByName(const std::string& name);
+	std::optional<models::Customer> getByName(postgres::Transaction&, const std::string& name);
 };
 
 

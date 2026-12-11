@@ -7,9 +7,9 @@ std::string DatabaseComponent::getBalance(
 	const std::string& name, const std::string& errorPrefix)
 {
 	postgres::Transaction transaction = pgCluster_->Begin(
-		"customer_creation_transaction",
-		postgres::ClusterHostType::kMaster,
-		postgres::Transaction::RW
+		"getting_balance_transaction",
+		postgres::ClusterHostType::kSlave,
+		postgres::Transaction::RO
 	);
 
 	int countWithName = customersRepository_.getCountWithName(transaction, name);

@@ -2,10 +2,45 @@
 
 namespace service {
 
+
 void SeatsRepository::reset(postgres::Transaction& transaction)
 {
 	std::ignore = transaction.Execute( sql::kResetSeats );
 }
 
+bool SeatsRepository::isReserved(postgres::Transaction& transaction,
+	const std::string& date, SeatIndex_t row, SeatIndex_t column)
+{
+	const auto result = transaction.Execute(sql::kIsSeatReserved, date, row, column);	
+	return result.AsSingleRow<bool>();
+}
+
+std::tuple<SeatIndex_t, SeatIndex_t> SeatsRepository::getMaxIndexes(
+	postgres::Transaction& transaction)
+{
+	const auto result = transaction.Execute(sql::kGetMaxSeatIndexes);	
+	return result.AsSingleRow<std::tuple<SeatIndex_t, SeatIndex_t>>(postgres::kRowTag);
+}
+
+Money_t SeatsRepository::getSeatCost(
+	postgres::Transaction& transaction, SeatIndex_t row, SeatIndex_t column)
+{
+	const auto result = transaction.Execute(sql::kGetSeatCost, row, column);	
+	return result.AsSingleRow<Money_t>();
+}
+
+void SeatsRepository::addReservationByCustomer(
+	postgres::Transaction& transaction, const std::string& name,
+	const std::string& date, SeatIndex_t row, SeatIndex_t column)
+{
+	std::ignore = transaction.Execute(sql::kAddReservationByCustomer, name, date, row, column);
+}
+
+std::vector<models::Seat> SeatsRepository::getAvaliableSeats(const std::string& date)
+{
+	const auto result = pgCluster_->Execute(
+		postgres::ClusterHostType::kSlave, sql::kGetAvaliableSeats, date);		
+	return result.AsContainer<std::vector<models::Seat>>(postgres::kRowTag);
+}
 
 }  // service

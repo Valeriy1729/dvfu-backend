@@ -7,7 +7,7 @@ void DatabaseComponent::updateCustomer(const std::string& oldName,
 	const std::string& newName, const std::string& errorPrefix)
 {
 	postgres::Transaction transaction = pgCluster_->Begin(
-		"customer_creation_transaction",
+		"customer_update_transaction",
 		postgres::ClusterHostType::kMaster,
 		postgres::Transaction::RW
 	);

@@ -15,15 +15,16 @@ CREATE TABLE IF NOT EXISTS seats (
 	seat_row INTEGER NOT NULL,
 	seat_column INTEGER NOT NULL,
 	seat_cost INTEGER NOT NULL,
-	is_reserved BOOLEAN DEFAULT FALSE,
 
 	CONSTRAINT pk_seats PRIMARY KEY (seat_row, seat_column)	
 );
 
 CREATE TABLE IF NOT EXISTS reservations (
+	id SERIAL PRIMARY KEY,
 	customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-	seat_row INTEGER,
-	seat_column INTEGER,
+	reservation_date DATE NOT NULL,
+	seat_row INTEGER NOT NULL,
+	seat_column INTEGER NOT NULL,
 
 	CONSTRAINT fk_seat_cusotomer
 		FOREIGN KEY (seat_row, seat_column)

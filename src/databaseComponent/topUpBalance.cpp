@@ -10,7 +10,7 @@ std::string DatabaseComponent::topUpBalance(const std::string& name,
 		helpers::_throwBadRequestError("Money amount must be positive", errorPrefix);
 
 	postgres::Transaction transaction = pgCluster_->Begin(
-		"customer_creation_transaction",
+		"balance_top_up_transaction",
 		postgres::ClusterHostType::kMaster,
 		postgres::Transaction::RW
 	);

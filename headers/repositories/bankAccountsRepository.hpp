@@ -14,10 +14,14 @@ public:
 	void reset(postgres::Transaction&) override;
 
 	Id_t create(postgres::Transaction&, Id_t customerId);
+
 	Money_t getMoneyAmountByCustomerName(
 		postgres::Transaction&, const std::string& name);
 
 	Money_t addMoneyToCustomer(postgres::Transaction&,
+		const std::string& name, Money_t moneyAmount);
+
+	Money_t withdrawMoneyToCustomer(postgres::Transaction&,
 		const std::string& name, Money_t moneyAmount);
 };
 

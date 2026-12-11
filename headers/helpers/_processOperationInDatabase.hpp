@@ -2,7 +2,7 @@
 #define PROCESS_REQUEST_IN_DATABASE_H
 
 #include <userver/server/http/http_request.hpp>
-#include "helpers/_throwBadRequestError.hpp"
+#include <userver/server/handlers/exceptions.hpp>
 #include "aliases.hpp"
 
 namespace service::helpers {
@@ -25,8 +25,14 @@ inline T _processOperationInDatabase(
 	try {
 		return std::invoke(databaseComponentOperation);
 	} catch(const postgres::Error& ex) {
-		//helpers::_throwBadRequestError("Could not process request", errorPrefix);
-		helpers::_throwBadRequestError(std::string("Could not process request") + ex.what(), errorPrefix);
+		throw userver::server::handlers::ClientError(
+			userver::server::handlers::ExternalBody(
+				fmt::format("{}: Could not process request\n", errorPrefix)
+			), userver::server::handlers::InternalMessage(
+				fmt::format("{}: Could not process request: PG_ERROR: {}\n",
+					errorPrefix, ex.what())
+			)
+		);	
 	}
 
 	return T();  // void() is valid

@@ -1,12 +1,15 @@
 #ifndef DATABASE_COMPONENT_H
 #define DATABASE_COMPONENT_H
 
+#include <algorithm>
+
 #include <userver/components/component_base.hpp>
 #include <userver/components/component_context.hpp>
 #include <userver/storages/postgres/component.hpp>
 
 #include <userver/formats/json/value.hpp>
 #include <userver/formats/json/value_builder.hpp>
+#include <userver/formats/serialize/common_containers.hpp>
 #include <userver/formats/json/serialize.hpp>
 
 #include "repositories/customersRepository.hpp"
@@ -16,7 +19,9 @@
 #include "helpers/_throwConflictError.hpp"
 #include "helpers/_throwArgumentError.hpp"
 
-#include "models/customer_dto.hpp"
+#include "models/customerDTO.hpp"
+#include "models/seatDTO.hpp"
+
 #include "aliases.hpp"
 
 
@@ -50,11 +55,14 @@ public:
 	void deleteCustomer(const std::string& name, const std::string& errorPrefix);
 	void updateCustomer(const std::string& oldName,
 		const std::string& newName, const std::string& errorPrefix);
+	void reserveSeat(const std::string& name, const std::string& date, SeatIndex_t row,
+		SeatIndex_t column, Money_t discount, const std::string& errorPrefix);
 
 	std::string topUpBalance(const std::string& name,
 		Money_t moneyAmount, const std::string& errorPrefix);
 	std::string getBalance(const std::string& name, const std::string& errorPrefix);
 	std::string getCustomer(const std::string& name, const std::string& errorPrefix);
+	std::string getAvaliableSeats(const std::string& date, const std::string& errorPrefix);
 };
 
 
