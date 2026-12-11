@@ -80,7 +80,7 @@ components_manager:
             parse_args_from_body: true
 
         seat-reservation-handler:
-            path: /cinema-service/reserve
+            path: /cinema-service/reservations
             method: POST
             task_processor: main-task-processor
             parse_args_from_body: true
@@ -88,6 +88,12 @@ components_manager:
 
         avaliable-seats-get-handler:
             path: /cinema-service/seats
+            method: GET
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
+        reservations-get-handler:
+            path: /cinema-service/reservations
             method: GET
             task_processor: main-task-processor
             parse_args_from_body: true

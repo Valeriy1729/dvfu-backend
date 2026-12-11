@@ -23,6 +23,7 @@ userver_add_sql_library(
    	read/get_avaliable_seats.sql
     	read/get_money_amount_by_customer_name.sql
     	read/get_customers_count_by_name.sql
+	read/get_customer_reservations.sql
 	read/get_customer_by_name.sql
 	read/is_seat_reserved.sql
 	read/get_max_seat_indexes.sql
@@ -51,7 +52,9 @@ add_library(${PROJECT_NAME}_objs OBJECT
 	src/httpHandlers/serviceResetComponent.cpp
 	src/httpHandlers/seatReservationComponent.cpp
 	src/httpHandlers/avaliableSeatsGetComponent.cpp
+	src/httpHandlers/reservationsGetComponent.cpp
 
+	src/databaseComponent/getReservations.cpp
 	src/databaseComponent/getAvaliableSeats.cpp
 	src/databaseComponent/topUpBalance.cpp
 	src/databaseComponent/getBalance.cpp

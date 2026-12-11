@@ -36,11 +36,19 @@ void SeatsRepository::addReservationByCustomer(
 	std::ignore = transaction.Execute(sql::kAddReservationByCustomer, name, date, row, column);
 }
 
-std::vector<models::Seat> SeatsRepository::getAvaliableSeats(const std::string& date)
+std::vector<models::SeatDTO> SeatsRepository::getAvaliableSeats(const std::string& date)
 {
 	const auto result = pgCluster_->Execute(
 		postgres::ClusterHostType::kSlave, sql::kGetAvaliableSeats, date);		
-	return result.AsContainer<std::vector<models::Seat>>(postgres::kRowTag);
+	return result.AsContainer<std::vector<models::SeatDTO>>(postgres::kRowTag);
 }
+
+std::vector<models::ReservationDTO> SeatsRepository::getReservations(
+	postgres::Transaction& transaction, const std::string& name)
+{
+	const auto result = transaction.Execute(sql::kGetCustomerReservations, name);		
+	return result.AsContainer<std::vector<models::ReservationDTO>>(postgres::kRowTag);
+}
+
 
 }  // service

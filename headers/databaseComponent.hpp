@@ -63,6 +63,7 @@ public:
 	std::string getBalance(const std::string& name, const std::string& errorPrefix);
 	std::string getCustomer(const std::string& name, const std::string& errorPrefix);
 	std::string getAvaliableSeats(const std::string& date, const std::string& errorPrefix);
+	std::string getReservations(const std::string& name, const std::string& errorPrefix);
 };
 
 

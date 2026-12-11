@@ -3,7 +3,8 @@
 
 #include <vector>
 #include "repositories/IRepository.hpp"
-#include "models/seat.hpp"
+#include "models/seatDTO.hpp"
+#include "models/reservationDTO.hpp"
 #include "aliases.hpp"
 
 namespace service {
@@ -22,7 +23,9 @@ public:
 
 	std::tuple<SeatIndex_t, SeatIndex_t> getMaxIndexes(postgres::Transaction&);
 	Money_t getSeatCost(postgres::Transaction&, SeatIndex_t row, SeatIndex_t column);
-	std::vector<models::Seat> getAvaliableSeats(const std::string& date);
+	std::vector<models::SeatDTO> getAvaliableSeats(const std::string& date);
+	std::vector<models::ReservationDTO> getReservations(
+		postgres::Transaction&, const std::string& name);
 };
 
 
