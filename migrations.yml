@@ -1,0 +1,1 @@
+conn: host=postgres port=5432 dbname=cinema_service_db user=user password=password
