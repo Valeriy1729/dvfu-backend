@@ -11,9 +11,10 @@ void DatabaseComponent::createCustomer(const std::string& name, const std::strin
 		postgres::Transaction::RW
 	);
 
-	if(customersRepository_.doesCustomerExist(transaction, name))
+	if(customersRepository_.doesCustomerExist(transaction, name) == true)
 		helpers::_throwCustomerAlreadyExists(name, errorPrefix);
 	
+	// discount probability 0.5
 	bool hasDiscount = (userver::utils::RandRange(0, 2) == 1);
 	Id_t customerId = customersRepository_.create(transaction, name, hasDiscount);
 	std::ignore = bankAccountsRepository_.create(transaction, customerId);

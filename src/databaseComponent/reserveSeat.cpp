@@ -13,7 +13,7 @@ void DatabaseComponent::reserveSeat(const std::string& name, const std::string& 
 	);
 
 	std::optional<models::Customer> customer = customersRepository_.getByName(transaction, name);
-	if(!customer.has_value())
+	if(customer.has_value() == false)
 		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	auto [maxRowIndex, maxColumnIndex] = seatsRepository_.getMaxIndexes(transaction);

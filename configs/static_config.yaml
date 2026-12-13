@@ -32,7 +32,18 @@ components_manager:
         dns-client:
             fs-task-processor: fs-task-processor
 
-        testsuite-support:
+        tests-control:
+            load-enabled: $is-testing
+            path: /tests/{action}
+            method: POST
+            task_processor: main-task-processor
+
+        http-client:
+        http-client-core:
+            load-enabled: $is-testing
+            fs-task-processor: fs-task-processor
+
+        testsuite-support: {}
 
         
         # http handlers 

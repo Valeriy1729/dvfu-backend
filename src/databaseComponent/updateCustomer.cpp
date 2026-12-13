@@ -12,10 +12,10 @@ void DatabaseComponent::updateCustomer(const std::string& oldName,
 		postgres::Transaction::RW
 	);
 
-	if(!customersRepository_.doesCustomerExist(transaction, oldName))
+	if(customersRepository_.doesCustomerExist(transaction, oldName) == false)
 		helpers::_throwNoSuchCustomer(oldName, errorPrefix);
 
-	if(!customersRepository_.doesCustomerExist(transaction, newName))
+	if(customersRepository_.doesCustomerExist(transaction, newName) == true)
 		helpers::_throwCustomerAlreadyExists(newName, errorPrefix);
 	
 	customersRepository_.update(transaction, oldName, newName);

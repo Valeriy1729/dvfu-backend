@@ -15,4 +15,4 @@ EXPOSE 8080
 
 ENV USERVER_ENABLE_STACK_USAGE_MONITOR=0
 
-CMD ["/app/service", "--config", "/app/configs/static_config.yaml", "--config_vars", "/app/configs/config_vars.yaml"]
+CMD ["/app/service", "--config", "/app/configs/static_config.yaml", "--config_vars", "/app/configs/config_vars.testing.yaml"]

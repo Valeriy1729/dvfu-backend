@@ -20,9 +20,6 @@ std::string BalanceGetComponent::HandleRequestThrow(
 		}
 	);
 
-	request.GetHttpResponse().SetStatus(
-		userver::server::http::HttpStatus::kCreated);
-
 	return responseBody;
 }
 

@@ -12,7 +12,7 @@ std::string DatabaseComponent::getReservations(
 		postgres::Transaction::RO
 	);
 
-	if(!customersRepository_.doesCustomerExist(transaction, name))
+	if(customersRepository_.doesCustomerExist(transaction, name) == false)
 		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	std::vector<models::ReservationDTO> reservationDTOs = seatsRepository_.getReservations(

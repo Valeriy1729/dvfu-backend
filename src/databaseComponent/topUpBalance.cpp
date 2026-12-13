@@ -15,7 +15,7 @@ std::string DatabaseComponent::topUpBalance(const std::string& name,
 		postgres::Transaction::RW
 	);
 
-	if(!customersRepository_.doesCustomerExist(transaction, name))
+	if(customersRepository_.doesCustomerExist(transaction, name) == false)
 		helpers::_throwNoSuchCustomer(name, errorPrefix);
 	
 	Money_t currMoneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(

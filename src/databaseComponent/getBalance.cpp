@@ -12,7 +12,7 @@ std::string DatabaseComponent::getBalance(
 		postgres::Transaction::RO
 	);
 
-	if(!customersRepository_.doesCustomerExist(transaction, name))
+	if(customersRepository_.doesCustomerExist(transaction, name) == false)
 		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	Money_t moneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(

@@ -5,7 +5,7 @@ namespace service {
 
 void SeatsRepository::reset(postgres::Transaction& transaction)
 {
-	std::ignore = transaction.Execute( sql::kResetSeats );
+	std::ignore = transaction.Execute( sql::kResetReservations );
 }
 
 bool SeatsRepository::isReserved(postgres::Transaction& transaction,

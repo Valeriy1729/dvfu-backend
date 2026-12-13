@@ -12,7 +12,7 @@ void DatabaseComponent::deleteCustomer(
 		postgres::Transaction::RW
 	);
 
-	if(!customersRepository_.doesCustomerExist(transaction, name))
+	if(customersRepository_.doesCustomerExist(transaction, name) == false)
 		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	// bankAccount deletes on cascade

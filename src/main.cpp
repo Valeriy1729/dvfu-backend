@@ -3,7 +3,9 @@
 
 #include <userver/storages/postgres/component.hpp>
 #include <userver/testsuite/testsuite_support.hpp>
+#include <userver/server/handlers/tests_control.hpp>
 #include <userver/clients/dns/component.hpp>
+#include <userver/clients/http/component_list.hpp>
 
 #include "httpHandlers/serviceResetComponent.hpp"
 #include "httpHandlers/customerCreationComponent.hpp"
@@ -23,9 +25,11 @@
 int main(int argc, char* argv[])
 {
 	auto components_list = userver::components::MinimalServerComponentList()
+		.AppendComponentList(userver::clients::http::ComponentList())
 		.Append<userver::components::TestsuiteSupport>()
 		.Append<userver::clients::dns::Component>()
             	.Append<userver::components::Postgres>("postgres-database")
+		.Append<userver::server::handlers::TestsControl>()
 
 		.Append<service::httpHandlers::ServiceResetComponent>()
 		.Append<service::httpHandlers::CustomerCreationComponent>()

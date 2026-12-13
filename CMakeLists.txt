@@ -32,7 +32,7 @@ userver_add_sql_library(
 
     	write/reset_bank_accounts.sql	
     	write/reset_customers.sql	
-    	write/reset_seats.sql	
+    	write/reset_reservations.sql	
     	write/create_customer.sql	
     	write/create_bank_account.sql	
 	write/delete_customer.sql
@@ -88,19 +88,18 @@ target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_objs)
 
 # unittests
 add_executable(${PROJECT_NAME}-unittest
-	unittests/test.cpp
+	unittests/_fromStringThrow_test.cpp
+	unittests/_throwArgumentError_test.cpp
+	unittests/_throwBadRequestErorr_test.cpp
+	unittests/_throwConflictError_test.cpp
+	unittests/_throwCustomerAlreadyExists_test.cpp
+	unittests/_throwNoSuchCustomer_test.cpp
+	unittests/_validateDateThrow_test.cpp
 )
 target_link_libraries(${PROJECT_NAME}-unittest ${PROJECT_NAME}_objs userver::utest)
 add_google_tests(${PROJECT_NAME}-unittest)
 
 
-# benchmarks
-add_executable(${PROJECT_NAME}_benchmark
-	benchmarks/bench.cpp
-)
-target_link_libraries(${PROJECT_NAME}_benchmark ${PROJECT_NAME}_objs userver::ubench)
-add_google_benchmark_tests(${PROJECT_NAME}_benchmark)
-
-
+# testsuite
 userver_testsuite_add_simple(SQL_LIBRARY ${PROJECT_NAME}_sql)
 
