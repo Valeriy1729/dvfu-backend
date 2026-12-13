@@ -12,13 +12,8 @@ void DatabaseComponent::deleteCustomer(
 		postgres::Transaction::RW
 	);
 
-	int countWithName = customersRepository_.getCountWithName(transaction, name);
-
-	if(countWithName == 0)
-		helpers::_throwBadRequestError(
-			fmt::format("Customer with name {} does not exist", name),
-			errorPrefix
-		);
+	if(!customersRepository_.doesCustomerExist(transaction, name))
+		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	// bankAccount deletes on cascade
 	customersRepository_.deleteByName(transaction, name);

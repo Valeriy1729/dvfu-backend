@@ -15,11 +15,11 @@ Id_t CustomersRepository::create(postgres::Transaction& transaction,
 	return result.AsSingleRow<Id_t>();
 }
 
-int CustomersRepository::getCountWithName(
+bool CustomersRepository::doesCustomerExist(
 	postgres::Transaction& transaction, const std::string& customerName)
 {
-	const auto result = transaction.Execute(sql::kGetCustomersCountByName, customerName);
-	return result.AsSingleRow<int>();
+	const auto result = transaction.Execute(sql::kDoesCustomerExist, customerName);
+	return result.AsSingleRow<bool>();
 }
 
 int CustomersRepository::deleteByName(

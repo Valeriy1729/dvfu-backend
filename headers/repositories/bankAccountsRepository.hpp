@@ -3,6 +3,7 @@
 
 #include "aliases.hpp"
 #include "repositories/IRepository.hpp"
+#include "models/balanceDTO.hpp"
 
 namespace service {
 
@@ -23,6 +24,8 @@ public:
 
 	Money_t withdrawMoneyToCustomer(postgres::Transaction&,
 		const std::string& name, Money_t moneyAmount);
+
+	std::vector<models::BalanceDTO> getCustomersBalances();
 };
 
 

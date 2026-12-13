@@ -15,6 +15,7 @@
 #include "httpHandlers/seatReservationComponent.hpp"
 #include "httpHandlers/avaliableSeatsGetComponent.hpp"
 #include "httpHandlers/reservationsGetComponent.hpp"
+#include "httpHandlers/customersBalancesGetComponent.hpp"
 
 #include "databaseComponent.hpp"
 
@@ -36,6 +37,7 @@ int main(int argc, char* argv[])
 		.Append<service::httpHandlers::SeatReservationComponent>()
 		.Append<service::httpHandlers::AvaliableSeatsGetComponent>()
 		.Append<service::httpHandlers::ReservationsGetComponent>()
+		.Append<service::httpHandlers::CustomersBalancesGetComponent>()
 
             	.Append<service::DatabaseComponent>("database-component")
 	;

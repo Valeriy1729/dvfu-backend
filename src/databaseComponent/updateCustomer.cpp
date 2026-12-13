@@ -12,19 +12,11 @@ void DatabaseComponent::updateCustomer(const std::string& oldName,
 		postgres::Transaction::RW
 	);
 
-	int countWithOldName, countWithNewName;
-	countWithOldName = customersRepository_.getCountWithName(transaction, oldName);
-	countWithNewName = customersRepository_.getCountWithName(transaction, newName);
+	if(!customersRepository_.doesCustomerExist(transaction, oldName))
+		helpers::_throwNoSuchCustomer(oldName, errorPrefix);
 
-	if(countWithOldName == 0)
-		helpers::_throwBadRequestError(
-			fmt::format("No such customer with name '{}'", oldName), errorPrefix
-		);
-
-	if(countWithNewName > 0)
-		helpers::_throwConflictError(
-			fmt::format("Customer with name '{}' already exists", newName), errorPrefix
-		);
+	if(!customersRepository_.doesCustomerExist(transaction, newName))
+		helpers::_throwCustomerAlreadyExists(newName, errorPrefix);
 	
 	customersRepository_.update(transaction, oldName, newName);
 	transaction.Commit();

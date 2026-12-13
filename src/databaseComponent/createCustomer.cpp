@@ -11,13 +11,8 @@ void DatabaseComponent::createCustomer(const std::string& name, const std::strin
 		postgres::Transaction::RW
 	);
 
-	int countWithName = customersRepository_.getCountWithName(transaction, name);
-
-	if(countWithName > 0)
-		helpers::_throwConflictError(
-			fmt::format("Customer with name {} already exists", name),
-			errorPrefix
-		);
+	if(customersRepository_.doesCustomerExist(transaction, name))
+		helpers::_throwCustomerAlreadyExists(name, errorPrefix);
 	
 	bool hasDiscount = (userver::utils::RandRange(0, 2) == 1);
 	Id_t customerId = customersRepository_.create(transaction, name, hasDiscount);

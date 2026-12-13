@@ -12,8 +12,8 @@ std::string DatabaseComponent::getCustomer(const std::string& name, const std::s
 		);
 
 	models::CustomerDTO customerDTO {customer.value().name, customer.value().hasDiscount};
-	auto json_value = userver::formats::json::ValueBuilder{customerDTO}.ExtractValue();
-	return userver::formats::json::ToString(json_value);
+	auto jsonValue = userver::formats::json::ValueBuilder{customerDTO}.ExtractValue();
+	return userver::formats::json::ToString(jsonValue);
 }
 
 	

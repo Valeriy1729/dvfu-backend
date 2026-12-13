@@ -20,14 +20,15 @@ userver_add_sql_library(
     OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}
     SQL_FILES
 
+   	read/get_customers_balances.sql
    	read/get_avaliable_seats.sql
     	read/get_money_amount_by_customer_name.sql
-    	read/get_customers_count_by_name.sql
 	read/get_customer_reservations.sql
 	read/get_customer_by_name.sql
-	read/is_seat_reserved.sql
 	read/get_max_seat_indexes.sql
 	read/get_seat_cost.sql
+	read/is_seat_reserved.sql
+	read/does_customer_exist.sql
 
     	write/reset_bank_accounts.sql	
     	write/reset_customers.sql	
@@ -43,6 +44,7 @@ userver_add_sql_library(
 
 
 add_library(${PROJECT_NAME}_objs OBJECT
+	src/httpHandlers/customersBalancesGetComponent.cpp
 	src/httpHandlers/balanceTopUpComponent.cpp
 	src/httpHandlers/balanceGetComponent.cpp
 	src/httpHandlers/customerUpdationComponent.cpp
@@ -54,6 +56,7 @@ add_library(${PROJECT_NAME}_objs OBJECT
 	src/httpHandlers/avaliableSeatsGetComponent.cpp
 	src/httpHandlers/reservationsGetComponent.cpp
 
+	src/databaseComponent/getCustomersBalances.cpp
 	src/databaseComponent/getReservations.cpp
 	src/databaseComponent/getAvaliableSeats.cpp
 	src/databaseComponent/topUpBalance.cpp

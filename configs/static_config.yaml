@@ -98,6 +98,12 @@ components_manager:
             task_processor: main-task-processor
             parse_args_from_body: true
 
+        customers-balances-get-handler:
+            path: /cinema-service/balances
+            method: GET
+            task_processor: main-task-processor
+            parse_args_from_body: true
+
 
         # database settings
 

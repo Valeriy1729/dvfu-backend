@@ -35,5 +35,11 @@ Money_t BankAccountsRepository::withdrawMoneyToCustomer(
 	return result.AsSingleRow<Money_t>();
 }
 
+std::vector<models::BalanceDTO> BankAccountsRepository::getCustomersBalances()
+{
+	const auto result = pgCluster_->Execute(postgres::ClusterHostType::kSlave, sql::kGetCustomersBalances);	
+	return result.AsContainer<std::vector<models::BalanceDTO>>(postgres::kRowTag);
+}
+
 
 }  // service

@@ -12,13 +12,8 @@ std::string DatabaseComponent::getBalance(
 		postgres::Transaction::RO
 	);
 
-	int countWithName = customersRepository_.getCountWithName(transaction, name);
-
-	if(countWithName == 0)
-		helpers::_throwBadRequestError(
-			fmt::format("Customer with name {} does not exist", name),
-			errorPrefix
-		);
+	if(!customersRepository_.doesCustomerExist(transaction, name))
+		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	Money_t moneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(
 		transaction, name);

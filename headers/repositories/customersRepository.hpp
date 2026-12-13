@@ -17,7 +17,7 @@ public:
 	void reset(postgres::Transaction&) override;
 
 	Id_t create(postgres::Transaction&, std::string_view, bool);
-	int getCountWithName(postgres::Transaction&, const std::string& customerName);
+	bool doesCustomerExist(postgres::Transaction&, const std::string& customerName);
 	int deleteByName(postgres::Transaction&, const std::string& customerName);
 	int update(postgres::Transaction&, const std::string& oldName, const std::string& newName);
 	std::optional<models::Customer> getByName(const std::string& name);

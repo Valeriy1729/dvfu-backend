@@ -14,8 +14,7 @@ void DatabaseComponent::reserveSeat(const std::string& name, const std::string& 
 
 	std::optional<models::Customer> customer = customersRepository_.getByName(transaction, name);
 	if(!customer.has_value())
-		helpers::_throwBadRequestError(
-			fmt::format("No such customer with name '{}'", name), errorPrefix);
+		helpers::_throwNoSuchCustomer(name, errorPrefix);
 
 	auto [maxRowIndex, maxColumnIndex] = seatsRepository_.getMaxIndexes(transaction);
 	if(row > maxRowIndex || row < 0)
