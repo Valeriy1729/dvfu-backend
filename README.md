@@ -157,7 +157,7 @@ pytest -v
 | `server-port` | `8080` | порт HTTP |
 | `worker-threads` | `4` | воркеры main-task-processor |
 | `pg-connection` | `postgresql://...` | DSN PostgreSQL |
-| `discount` | `500` | скидка (плоская сумма) |
+| `discount` | `500` | скидка (констатнтая величина) |
 
 ## Известные ограничения
 
