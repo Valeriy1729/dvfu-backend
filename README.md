@@ -35,8 +35,10 @@ tests/                        # интеграционные тесты (pytest)
 
 ### Docker Compose
 
+Сервис собран в опубликованный образ `ghcr.io/valeriy1729/cinema-booking-service-pg:latest`, который используется и для миграций, и для самого приложения.
+
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
 Сервис поднимется на `http://localhost:8080`. Compose запускает:

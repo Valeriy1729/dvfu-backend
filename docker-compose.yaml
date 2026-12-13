@@ -13,7 +13,7 @@ services:
       retries: 10
 
   migrate:
-    build: .
+    image: ghcr.io/valeriy1729/cinema-booking-service-pg:latest
     command: >
       pgmigrate -d /app
       -t latest migrate
@@ -22,7 +22,7 @@ services:
         condition: service_healthy
 
   service:
-    build: .
+    image: ghcr.io/valeriy1729/cinema-booking-service-pg:latest
     ports:
       - "8080:8080"
     depends_on:
