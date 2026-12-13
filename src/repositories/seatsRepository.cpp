@@ -29,11 +29,12 @@ Money_t SeatsRepository::getSeatCost(
 	return result.AsSingleRow<Money_t>();
 }
 
-void SeatsRepository::addReservationByCustomer(
+size_t SeatsRepository::addReservationByCustomer(
 	postgres::Transaction& transaction, const std::string& name,
 	const std::string& date, SeatIndex_t row, SeatIndex_t column)
 {
-	std::ignore = transaction.Execute(sql::kAddReservationByCustomer, name, date, row, column);
+	const auto result = transaction.Execute(sql::kAddReservationByCustomer, name, date, row, column);
+	return result.RowsAffected();
 }
 
 std::vector<models::SeatDTO> SeatsRepository::getAvaliableSeats(const std::string& date)

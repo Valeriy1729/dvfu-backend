@@ -1,4 +1,5 @@
-CREATE UNIQUE INDEX IF NOT EXISTS idx_reservations_row_column ON reservations (seat_row, seat_column); 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_reservations_row_column ON reservations (
+	reservation_date, seat_row, seat_column); 
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_customers_name ON customers (name);
 

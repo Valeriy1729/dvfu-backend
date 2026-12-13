@@ -20,7 +20,7 @@ async def test_service_reset_is_correct(
 
     # Getting all reservations for Customer
     response = await service_client.get("/cinema-service/reservations",
-        params={"name": "Customer", "date": "2026-01-01"})
+        params={"name": "Customer"})
 
     assert response.status == 400
 

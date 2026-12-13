@@ -11,9 +11,9 @@ void DatabaseComponent::resetAll(const std::string&)
 		postgres::Transaction::RW
 	);
 
-	customersRepository_.reset(transaction);
 	bankAccountsRepository_.reset(transaction);
 	seatsRepository_.reset(transaction);
+	customersRepository_.reset(transaction);
 	
 	transaction.Commit();	
 }

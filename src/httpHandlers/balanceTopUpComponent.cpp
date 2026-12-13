@@ -22,7 +22,7 @@ std::string BalanceTopUpComponent::HandleRequestThrow(
 		moneyAmountStr, errorPrefix);
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.topUpBalance(customerName, moneyAmount, errorPrefix);			
 		}
 	);

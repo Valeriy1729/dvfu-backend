@@ -23,6 +23,7 @@ std::string DatabaseComponent::getReservations(
 	builder["reservations"] = reservationDTOs;
 	json::Value jsonValue = builder.ExtractValue();
 
+	transaction.Commit();
 	return json::ToString(jsonValue);
 }
 

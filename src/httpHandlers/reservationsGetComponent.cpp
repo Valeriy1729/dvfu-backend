@@ -15,7 +15,7 @@ std::string ReservationsGetComponent::HandleRequestThrow(
 		helpers::_throwArgumentError("name", errorPrefix);
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.getReservations(customerName, errorPrefix);			
 		}
 	);

@@ -17,7 +17,7 @@ std::string CustomerUpdationComponent::HandleRequestThrow(
 	if(newCustomerName.empty())
 		helpers::_throwArgumentError("new_name", errorPrefix);
 
-	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+	helpers::_processOperationInDatabase<void>(errorPrefix, [&]->void {
 		dbComponent.updateCustomer(customerName, newCustomerName, errorPrefix);			
 	});
 

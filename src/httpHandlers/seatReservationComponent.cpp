@@ -31,7 +31,7 @@ std::string SeatReservationComponent::HandleRequestThrow(
 	SeatIndex_t seatColumn = helpers::_fromStringThrow<SeatIndex_t>(
 		seatColumnStr, errorPrefix);
 
-	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+	helpers::_processOperationInDatabase<void>(errorPrefix, [&]->void {
 		dbComponent.reserveSeat(
 			customerName, date, seatRow, seatColumn, discount_, errorPrefix);			
 	});
@@ -48,7 +48,7 @@ description: Seat reservation handler config
 additionalProperties: false
 properties:
     discount:
-        type: number
+        type: integer
         description: Discount value for seat reservation
 )");
 }

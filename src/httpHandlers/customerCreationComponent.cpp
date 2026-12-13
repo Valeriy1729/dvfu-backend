@@ -13,7 +13,7 @@ std::string CustomerCreationComponent::HandleRequestThrow(
 	if(customerName.empty())
 		helpers::_throwArgumentError("name", errorPrefix);
 
-	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+	helpers::_processOperationInDatabase<void>(errorPrefix, [&]->void {
 		dbComponent.createCustomer(customerName, errorPrefix);			
 	});
 

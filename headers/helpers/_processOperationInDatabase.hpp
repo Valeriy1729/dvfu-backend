@@ -16,12 +16,8 @@ concept _ReturningLambda = requires(Lambda lambda) {
 
 template <typename T, _ReturningLambda<T> Lambda>
 inline T _processOperationInDatabase(
-	const userver::server::http::HttpRequest& request,
 	const std::string& errorPrefix, Lambda databaseComponentOperation)
 { 
-	request.GetHttpResponse().SetContentType(
-		userver::http::content_type::kTextPlain );
-
 	try {
 		return std::invoke(databaseComponentOperation);
 	} catch(const postgres::Error& ex) {

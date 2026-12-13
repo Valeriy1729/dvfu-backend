@@ -28,11 +28,11 @@ Money_t BankAccountsRepository::addMoneyToCustomer(
 	return result.AsSingleRow<Money_t>();
 }
 
-Money_t BankAccountsRepository::withdrawMoneyToCustomer(
+size_t BankAccountsRepository::withdrawMoneyToCustomer(
 	postgres::Transaction& transaction, const std::string& name, Money_t moneyAmount)
 {
 	const auto result = transaction.Execute(sql::kWithdrawMoneyToCustomer, name, moneyAmount);		
-	return result.AsSingleRow<Money_t>();
+	return result.RowsAffected();
 }
 
 std::vector<models::BalanceDTO> BankAccountsRepository::getCustomersBalances()

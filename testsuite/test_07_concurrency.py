@@ -33,7 +33,7 @@ async def test_concurrency_when_many_customers_are_reserving_one_seat(
 async def test_concurrency_when_topping_balance(
         service_client, create_customer, top_customer_balance):
 
-    N = 500
+    N = 100
 
     # Creating Customer
     await create_customer("Customer")

@@ -17,7 +17,7 @@ std::string AvaliableSeatsGetComponent::HandleRequestThrow(
 	helpers::_validateDateThrow(date, errorPrefix);
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.getAvaliableSeats(date, errorPrefix);			
 		}
 	);

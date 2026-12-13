@@ -1,1 +1,1 @@
-TRUNCATE TABLE reservations;
+TRUNCATE TABLE reservations RESTART IDENTITY;

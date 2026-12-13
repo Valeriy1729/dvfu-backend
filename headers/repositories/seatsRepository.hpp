@@ -18,7 +18,7 @@ public:
 
 	bool isReserved(postgres::Transaction&, const std::string& date,
 		SeatIndex_t row, SeatIndex_t column);
-	void addReservationByCustomer(postgres::Transaction&, const std::string& name,
+	size_t addReservationByCustomer(postgres::Transaction&, const std::string& name,
 		const std::string& date, SeatIndex_t row, SeatIndex_t column);
 
 	std::tuple<SeatIndex_t, SeatIndex_t> getMaxIndexes(postgres::Transaction&);

@@ -15,7 +15,7 @@ std::string BalanceGetComponent::HandleRequestThrow(
 		helpers::_throwArgumentError("name", errorPrefix);
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.getBalance(customerName, errorPrefix);			
 		}
 	);

@@ -11,7 +11,7 @@ std::string CustomersBalancesGetComponent::HandleRequestThrow(
 	std::string responseBody;
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.getCustomersBalances(errorPrefix);			
 		}
 	);

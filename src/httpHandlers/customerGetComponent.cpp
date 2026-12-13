@@ -15,7 +15,7 @@ std::string CustomerGetComponent::HandleRequestThrow(
 		helpers::_throwArgumentError("name", errorPrefix);
 
 	responseBody = helpers::_processOperationInDatabase<std::string>(
-		request, errorPrefix, [&] -> std::string {
+		errorPrefix, [&] -> std::string {
 			return dbComponent.getCustomer(customerName, errorPrefix);			
 		}
 	);

@@ -22,7 +22,7 @@ public:
 	Money_t addMoneyToCustomer(postgres::Transaction&,
 		const std::string& name, Money_t moneyAmount);
 
-	Money_t withdrawMoneyToCustomer(postgres::Transaction&,
+	size_t withdrawMoneyToCustomer(postgres::Transaction&,
 		const std::string& name, Money_t moneyAmount);
 
 	std::vector<models::BalanceDTO> getCustomersBalances();

@@ -1,1 +1,1 @@
-SELECT MAX(s.seat_row), MAX(s.seat_column) FROM seats s;
+SELECT COALESCE(MAX(seat_row), -1), COALESCE(MAX(seat_column), -1) FROM seats;

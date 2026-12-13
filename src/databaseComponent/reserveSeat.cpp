@@ -33,14 +33,26 @@ void DatabaseComponent::reserveSeat(const std::string& name, const std::string& 
 	Money_t moneyAmount = bankAccountsRepository_.getMoneyAmountByCustomerName(
 		transaction, name);
 	Money_t seatCost = seatsRepository_.getSeatCost(transaction, row, column);
-	if(customer.value().hasDiscount) seatCost -= discount;
+	if(customer.value().hasDiscount) seatCost = std::max(0, seatCost - discount);
 
-	if(moneyAmount - seatCost < 0)
+	if(moneyAmount < seatCost)
 		helpers::_throwConflictError(
 			"Insufficient funds. Balance is too low", errorPrefix);
 
-	seatsRepository_.addReservationByCustomer(transaction, name, date, row, column);
-	bankAccountsRepository_.withdrawMoneyToCustomer(transaction, name, seatCost);
+	size_t rowsAffected;
+
+	rowsAffected = seatsRepository_.addReservationByCustomer(
+		transaction, name, date, row, column);
+	if(rowsAffected == 0)
+		helpers::_throwConflictError(
+			fmt::format("Seat ({}, {}) already reserved on date '{}'", row, column, date),
+			errorPrefix);
+
+	rowsAffected = bankAccountsRepository_.withdrawMoneyToCustomer(transaction, name, seatCost);
+	if(rowsAffected == 0)
+		helpers::_throwConflictError(
+			fmt::format("Insufficient funds. Balance is too low"),
+			errorPrefix);
 
 	transaction.Commit();
 }

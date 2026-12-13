@@ -9,7 +9,7 @@ std::string ServiceResetComponent::HandleRequestThrow(
 {
 	const std::string errorPrefix = "Error when reseting";
 
-	helpers::_processOperationInDatabase<void>(request, errorPrefix, [&]->void {
+	helpers::_processOperationInDatabase<void>(errorPrefix, [&]->void {
 		dbComponent.resetAll(errorPrefix);			
 	});
 
